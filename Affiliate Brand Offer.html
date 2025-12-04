@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<title>Affiliate Brand Offer Trainer</title>
+<style>
+ body { font-family: Arial, sans-serif; padding: 20px; background: #fafafa; }
+ h1 { color: #d35400; }
+ .step { background: white; padding: 15px; margin-bottom: 15px; border-radius: 10px; box-shadow: 0 0 5px rgba(0,0,0,0.1); }
+ .done { background: #eafaf1; }
+ button { padding: 8px 15px; margin-top: 10px; border: none; border-radius: 6px; cursor: pointer; }
+ .save { background: #27ae60; color: white; }
+ .load { background: #2980b9; color: white; }
+ textarea { width: 100%; height: 90px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<h1>Affiliate Brand Offer Trainer – Cầm tay chỉ việc</h1>
+<p>Dùng file này để học và làm Affiliate Shopee Brand Offer từng bước.</p>
+<hr>
+<div id="steps"></div>
+
+<h2>Xuất / Nhập dữ liệu</h2>
+<button class="save" onclick="saveJSON()">Xuất JSON</button>
+<button class="load" onclick="loadJSON()">Nhập JSON</button>
+<textarea id="jsonBox" placeholder="Dán JSON vào đây..."></textarea>
+
+<script>
+let steps = [
+ { title: "B1 – Đăng nhập Brand Offer", text: "Vào https://affiliate.shopee.vn/offer/brand_offer → đăng nhập.", done:false },
+ { title: "B2 – Chọn chiến dịch", text: "Chọn Brand Offer phù hợp (ví dụ: Lock&Lock, Sunhouse…).", done:false },
+ { title: "B3 – Chọn sản phẩm", text: "Xem giá, hoa hồng, độ hot → bấm Tạo Link.", done:false },
+ { title: "B4 – Sao chép link tiếp thị", text: "Copy deeplink rút gọn.", done:false },
+ { title: "B5 – Đăng bài lên Facebook", text: "Dùng mẫu bài → dán link → đăng.", done:false },
+ { title: "B6 – Theo dõi đơn hàng", text: "Vào Báo cáo → kiểm tra click, đơn, hoa hồng.", done:false },
+ { title: "B7 – Tối ưu", text: "Đăng thêm bài, chọn SP tốt hơn, xem hiệu suất.", done:false }
+];
+
+function render(){
+ let box = document.getElementById('steps');
+ box.innerHTML = '';
+ steps.forEach((s,i)=>{
+   box.innerHTML += `<div class='step ${s.done?"done":""}'>
+     <h3>${s.title}</h3>
+     <p>${s.text}</p>
+     <button onclick='toggle(${i})'>Đã làm xong</button>
+   </div>`;
+ })
+}
+
+function toggle(i){ steps[i].done = !steps[i].done; render(); }
+function saveJSON(){ document.getElementById('jsonBox').value = JSON.stringify(steps,null,2); }
+function loadJSON(){ try{ steps = JSON.parse(document.getElementById('jsonBox').value); render(); }catch(e){ alert('JSON lỗi'); } }
+
+render();
+</script>
+</body>
+</html>
